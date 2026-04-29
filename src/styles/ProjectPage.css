@@ -1,0 +1,304 @@
+/* ============================================
+   PROJECT PAGE - Page de détail d'un projet
+   ============================================ */
+
+.project-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ============================================
+   LAYOUT - CSS Grid pour desktop et responsive
+   ============================================ */
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 1fr auto;
+  gap: 0 50px;
+  flex: 1;
+  width: 100%;
+}
+
+/* Desktop: description et stats à gauche (colonne 1), média à droite (colonne 2) */
+.project-description {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+  max-width: 400px;
+  margin-bottom: 40px;
+}
+
+.project-stats {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  padding-bottom: 60px;
+}
+
+.project-media {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  background: #050505;
+  border: 1px solid #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   DESCRIPTION - Sections
+   ============================================ */
+
+.project-description-section {
+  margin-bottom: 30px;
+}
+
+.project-description-section h3 {
+  font-size: 11px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.project-description-section p {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* ============================================
+   STATS
+   ============================================ */
+
+.stat-box {
+  border-top: 1px solid #1a1a1a;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-label span {
+  color: #fff;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+/* ============================================
+   MÉDIA - Vidéo / Image
+   ============================================ */
+
+.project-media-visual {
+  width: 100%;
+  height: 100%;
+}
+
+.project-media-visual video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   CAROUSEL
+   ============================================ */
+
+.project-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.carousel-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #333;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  z-index: 2;
+  line-height: 1;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: #fff;
+}
+
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.carousel-dot.active {
+  background: #fff;
+  border-color: #fff;
+}
+
+.carousel-dot:hover {
+  border-color: #888;
+}
+
+.carousel-counter {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+/* Liens GitHub / Démo */
+.project-links {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border-top: 1px solid #1a1a1a;
+}
+
+.project-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.project-link:hover {
+  background: #1a1a1a;
+  border-color: #fff;
+}
+
+/* ============================================
+   RESPONSIVE - Tablette
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .project-layout {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 30px;
+  }
+
+  /* Row 1: descriptions côte à côte, full width */
+  .project-description {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    gap: 30px;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .project-description-section {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  /* Row 2: stats à gauche, image à droite */
+  .project-stats {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding-bottom: 0;
+  }
+
+  .project-media {
+    grid-column: 2;
+    grid-row: 2;
+    aspect-ratio: 16 / 9;
+    min-width: 0;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - Mobile
+   ============================================ */
+
+@media (max-width: 640px) {
+  .project-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-description {
+    grid-column: 1;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .project-stats {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .project-media {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

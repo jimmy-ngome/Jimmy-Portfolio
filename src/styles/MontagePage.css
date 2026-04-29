@@ -1,0 +1,287 @@
+/* ============================================
+   MONTAGE PAGE - Layout galerie
+   ============================================ */
+
+.montage-layout {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   CATÉGORIES - Liste verticale à gauche
+   ============================================ */
+
+.montage-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 40px;
+  min-width: 140px;
+}
+
+.montage-cat {
+  background: none;
+  border: none;
+  color: #444;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  padding: 6px 0;
+  text-align: left;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+
+.montage-cat span {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.montage-cat:hover {
+  color: #888;
+}
+
+.montage-cat.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ============================================
+   VISUEL PRINCIPAL - Grande image/vidéo au centre
+   ============================================ */
+
+.montage-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 20px 40px;
+  min-width: 0;
+}
+
+/* Wrapper pour le visuel + coins alignés */
+.montage-main-frame {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding: 15px;
+}
+
+/* Coins décoratifs - alignés sur les bords du frame */
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+}
+
+.corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid #333;
+  border-left: 1px solid #333;
+}
+
+.corner-tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid #333;
+  border-right: 1px solid #333;
+}
+
+.corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid #333;
+  border-left: 1px solid #333;
+}
+
+.corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid #333;
+  border-right: 1px solid #333;
+}
+
+/* Container du visuel */
+.montage-main-visual {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.montage-main-visual video,
+.montage-main-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main-placeholder {
+  color: #333;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* Info sous le visuel */
+.montage-main-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+  margin-top: 15px;
+}
+
+.montage-title {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.montage-counter {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.counter-sep {
+  color: #333;
+  margin: 0 4px;
+}
+
+/* ============================================
+   STRIP - Bande verticale de miniatures à droite
+   ============================================ */
+
+.montage-strip {
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  padding: 10px 0;
+  margin-right: 5px;
+  scrollbar-width: none;
+}
+
+.montage-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip-thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: #111;
+  border: 1px solid #1a1a1a;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.strip-thumb:hover {
+  opacity: 0.8;
+  border-color: #333;
+}
+
+.strip-thumb.active {
+  opacity: 1;
+  border-color: #fff;
+}
+
+.strip-thumb video,
+.strip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip-thumb .thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #333;
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RESPONSIVE - Tablette & Mobile
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .montage-layout {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .montage-categories {
+    flex-direction: row;
+    gap: 20px;
+    padding-top: 0;
+    min-width: unset;
+    margin-bottom: 15px;
+  }
+
+  .montage-main {
+    padding: 10px 20px;
+  }
+
+  .montage-main-frame {
+    padding: 10px;
+  }
+
+  .montage-strip {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 6px;
+    padding: 15px 20px;
+    margin-right: 0;
+  }
+
+  .strip-thumb {
+    width: 80px;
+    min-width: 80px;
+    aspect-ratio: 16/10;
+  }
+}
+
+@media (max-width: 640px) {
+  .montage-main {
+    padding: 10px;
+  }
+
+  .montage-main-frame {
+    padding: 8px;
+  }
+
+  .montage-main-info {
+    margin-top: 10px;
+  }
+
+  .strip-thumb {
+    width: 65px;
+    min-width: 65px;
+  }
+}

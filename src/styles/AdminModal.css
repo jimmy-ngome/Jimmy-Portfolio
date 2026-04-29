@@ -1,0 +1,79 @@
+/* ============================================
+   ADMIN MODAL - Overlay modal pour formulaires
+   ============================================ */
+
+/* Overlay sombre en arrière-plan */
+.admin-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+/* Container du modal */
+.admin-modal {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ============================================
+   HEADER MODAL - En-tête avec titre et fermeture
+   ============================================ */
+
+/* Header du modal */
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.admin-modal-header h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Bouton de fermeture (×) */
+.admin-modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.admin-modal-close:hover {
+  color: #888;
+}
+
+/* ============================================
+   CONTENU MODAL - Zone du formulaire
+   ============================================ */
+
+/* Container du contenu du modal */
+.admin-modal-content {
+  padding: 30px;
+}
+

@@ -1,0 +1,81 @@
+/* ============================================
+   APP.CSS - Styles globaux partagés
+   ============================================ */
+
+/* ============================================
+   CONTAINER PRINCIPAL - Structure de base
+   ============================================ */
+
+/* Container principal de l'application */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ============================================
+   MAIN - Zone de contenu principal
+   ============================================ */
+
+/* Zone principale (à droite de la nav) */
+main {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   PAGES - Système de pages avec transitions
+   ============================================ */
+
+/* Style de base d'une page (cachée par défaut) */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 60px 50px;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Page contact avec padding réduit */
+.page#page-contacts {
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+/* Page active (affichée) */
+.page.active {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Animation d'apparition des pages */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   TITRES - Style des titres principaux
+   ============================================ */
+
+/* Titre principal (h1) des pages */
+.main-title {
+  font-size: 5vw;
+  font-weight: 900;
+  line-height: 0.8;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
