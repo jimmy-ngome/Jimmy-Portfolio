@@ -65,11 +65,11 @@ function MontagePage() {
   const renderThumbnail = (item) => {
     if (item.thumbnail) {
       return item.thumbnail.match(/\.(mp4|webm|ogg)$/i)
-        ? <video src={item.thumbnail} muted />
+        ? <video src={item.thumbnail} autoPlay muted loop playsInline />
         : <img src={item.thumbnail} alt={item.title} />
     }
     if (item.url) {
-      return <video src={item.url} muted />
+      return <video src={item.url} autoPlay muted loop playsInline />
     }
     return <span className="thumb-placeholder">à venir...</span>
   }
@@ -77,11 +77,11 @@ function MontagePage() {
   const renderMainVisual = () => {
     if (currentVideo?.thumbnail) {
       return currentVideo.thumbnail.match(/\.(mp4|webm|ogg)$/i)
-        ? <video src={currentVideo.thumbnail} autoPlay muted loop />
+        ? <video src={currentVideo.thumbnail} autoPlay muted loop playsInline />
         : <img src={currentVideo.thumbnail} alt={currentVideo.title} />
     }
     if (currentVideo?.url) {
-      return <video src={currentVideo.url} autoPlay muted loop />
+      return <video src={currentVideo.url} autoPlay muted loop playsInline />
     }
     return <div className="main-placeholder">à venir...</div>
   }
