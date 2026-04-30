@@ -43,8 +43,16 @@ function App() {
 
   return (
     <div className="app-container">
-      <Navigation 
-        activePage={activePage} 
+      <div className="mobile-overlay">
+        <div className="mobile-overlay-content">
+          <span className="mobile-overlay-icon">🚧</span>
+          <h2>Version mobile en cours</h2>
+          <p>Le site est actuellement en cours d'adaptation pour les écrans mobiles.</p>
+          <p>Pour une expérience optimale, consultez ce site sur <strong>tablette</strong> ou <strong>ordinateur</strong>.</p>
+        </div>
+      </div>
+      <Navigation
+        activePage={activePage}
         onPageChange={handlePageChange}
         onAdminAccess={handleAdminAccess}
       />
@@ -74,7 +82,15 @@ function App() {
           id="page-about"
           className={`page ${activePage === 'about' ? 'active' : ''}`}
         >
-          <h1 className="main-title">{aboutText}</h1>
+          <div className="about-page">
+            <h1 className="main-title">Jimmy Ngome Ongono</h1>
+            <div className="about-content">
+              <div className="about-description">
+                <p>Étudiant en informatique à EPITA, passionné par le développement web et le montage vidéo. Je crée des applications modernes et des contenus visuels impactants.</p>
+                <p>Spécialisé en React, Node.js et dans l'écosystème Vercel, je conçois des expériences numériques complètes — du design à la mise en production.</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* PAGE CONTACTS */}
