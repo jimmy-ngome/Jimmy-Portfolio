@@ -19,6 +19,8 @@
   gap: 0 50px;
   flex: 1;
   width: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Desktop: description et stats à gauche (colonne 1), média à droite (colonne 2) */
@@ -39,13 +41,44 @@
   padding-bottom: 60px;
 }
 
-.project-media {
+.project-media-wrapper {
   grid-column: 2;
   grid-row: 1 / -1;
+  align-self: center;
+  max-height: 100%;
+}
+
+.project-media {
   background: #050505;
   border: 1px solid #1a1a1a;
   position: relative;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+/* Info sous l'image : IMAGE 1 ... 01 ··· 02 */
+.carousel-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.carousel-label {
+  font-size: 10px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.carousel-index {
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+.index-sep {
+  color: #333;
+  margin: 0 4px;
 }
 
 /* ============================================
@@ -204,12 +237,34 @@
   z-index: 2;
 }
 
+/* Barre de progression auto-slide */
+.carousel-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+
+.carousel-progress-bar {
+  height: 100%;
+  background: #fff;
+  width: 0%;
+  animation: progressFill 4s linear forwards;
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
 /* Liens GitHub / Démo */
 .project-links {
   display: flex;
   gap: 15px;
-  padding: 20px;
-  border-top: 1px solid #1a1a1a;
+  margin-top: 20px;
 }
 
 .project-link {
@@ -234,12 +289,91 @@
 }
 
 /* ============================================
+   COINS DÉCORATIFS + HOVER EFFECT
+   ============================================ */
+
+.media-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.media-corner-tl { top: -8px; left: -8px; border-top: 1px solid #333; border-left: 1px solid #333; }
+.media-corner-tr { top: -8px; right: -8px; border-top: 1px solid #333; border-right: 1px solid #333; }
+.media-corner-bl { bottom: -8px; left: -8px; border-bottom: 1px solid #333; border-left: 1px solid #333; }
+.media-corner-br { bottom: -8px; right: -8px; border-bottom: 1px solid #333; border-right: 1px solid #333; }
+
+.project-media .media-corner {
+  opacity: 1;
+}
+
+.project-media:hover .media-corner {
+  border-color: #fff;
+}
+
+.carousel-slide img,
+.project-media-visual video {
+  transition: transform 0.15s ease-out;
+}
+
+/* ============================================
+   LIGHTBOX - Image plein écran
+   ============================================ */
+
+.project-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-frame {
+  position: relative;
+  width: 65vw;
+}
+
+.lightbox-frame .media-corner {
+  opacity: 1;
+}
+
+.lightbox-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.lightbox-close:hover {
+  opacity: 1;
+}
+
+/* ============================================
    RESPONSIVE - Tablette
    ============================================ */
 
 @media (max-width: 1024px) {
   .project-layout {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
     gap: 30px;
   }
@@ -260,7 +394,7 @@
     margin-bottom: 0;
   }
 
-  /* Row 2: stats à gauche, image à droite */
+  /* Row 2: stats à gauche, image à droite (~50% width) */
   .project-stats {
     grid-column: 1;
     grid-row: 2;
@@ -268,10 +402,10 @@
     padding-bottom: 0;
   }
 
-  .project-media {
+  .project-media-wrapper {
     grid-column: 2;
     grid-row: 2;
-    aspect-ratio: 16 / 9;
+    align-self: start;
     min-width: 0;
   }
 }
@@ -297,7 +431,7 @@
     grid-row: auto;
   }
 
-  .project-media {
+  .project-media-wrapper {
     grid-column: 1;
     grid-row: auto;
   }
