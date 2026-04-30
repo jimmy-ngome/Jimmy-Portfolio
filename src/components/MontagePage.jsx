@@ -91,7 +91,7 @@ function MontagePage() {
   return (
     <>
       <h1 className="main-title">Mes Créations</h1>
-      <div className="montage-layout">
+      <div className={`montage-layout ${activeFilter === 'courts' ? 'mode-courts' : ''}`}>
         <div className="montage-categories">
           <button
             className={`montage-cat ${activeFilter === 'longs' ? 'active' : ''}`}

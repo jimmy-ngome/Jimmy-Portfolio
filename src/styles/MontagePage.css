@@ -225,6 +225,26 @@
 }
 
 /* ============================================
+   MODE COURTS - Format 9:16 (portrait)
+   ============================================ */
+
+.mode-courts .montage-main-frame {
+  max-width: 350px;
+}
+
+.mode-courts .montage-main-visual {
+  aspect-ratio: 9/16;
+}
+
+.mode-courts .montage-main-info {
+  max-width: 350px;
+}
+
+.mode-courts .strip-thumb {
+  aspect-ratio: 9/16;
+}
+
+/* ============================================
    RESPONSIVE - Tablette & Mobile
    ============================================ */
 
@@ -265,6 +285,20 @@
     min-width: 80px;
     aspect-ratio: 16/10;
   }
+
+  .mode-courts .montage-main-frame {
+    max-width: 280px;
+  }
+
+  .mode-courts .montage-main-info {
+    max-width: 280px;
+  }
+
+  .mode-courts .strip-thumb {
+    width: 55px;
+    min-width: 55px;
+    aspect-ratio: 9/16;
+  }
 }
 
 @media (max-width: 640px) {
@@ -283,5 +317,18 @@
   .strip-thumb {
     width: 65px;
     min-width: 65px;
+  }
+
+  .mode-courts .montage-main-frame {
+    max-width: 240px;
+  }
+
+  .mode-courts .montage-main-info {
+    max-width: 240px;
+  }
+
+  .mode-courts .strip-thumb {
+    width: 45px;
+    min-width: 45px;
   }
 }
