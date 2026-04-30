@@ -11,15 +11,22 @@
 }
 
 /* ============================================
-   CATÉGORIES - Liste verticale à gauche
+   SIDEBAR GAUCHE - Catégories + Description
    ============================================ */
+
+.montage-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  max-width: 200px;
+  padding-top: 40px;
+  gap: 30px;
+}
 
 .montage-categories {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 40px;
-  min-width: 140px;
 }
 
 .montage-cat {
@@ -48,6 +55,38 @@
 .montage-cat.active {
   color: #fff;
   font-weight: 700;
+}
+
+/* ============================================
+   DESCRIPTION - Infos vidéo
+   ============================================ */
+
+.montage-description {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 20px;
+}
+
+.desc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.desc-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #555;
+  font-weight: 600;
+}
+
+.desc-value {
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.5;
 }
 
 /* ============================================
@@ -254,12 +293,29 @@
     overflow-y: auto;
   }
 
+  .montage-sidebar {
+    flex-direction: row;
+    min-width: unset;
+    max-width: unset;
+    padding-top: 0;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
   .montage-categories {
     flex-direction: row;
     gap: 20px;
-    padding-top: 0;
     min-width: unset;
-    margin-bottom: 15px;
+  }
+
+  .montage-description {
+    flex-direction: row;
+    gap: 20px;
+    border-top: none;
+    border-left: 1px solid #1a1a1a;
+    padding-top: 0;
+    padding-left: 20px;
+    flex-wrap: wrap;
   }
 
   .montage-main {

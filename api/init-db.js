@@ -71,6 +71,12 @@ export default async function handler(req, res) {
     try { await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS github_url TEXT` } catch(e) {}
     try { await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS demo_url TEXT` } catch(e) {}
 
+    // 3c. Colonnes description vidéo
+    try { await sql`ALTER TABLE videos ADD COLUMN IF NOT EXISTS client VARCHAR(255)` } catch(e) {}
+    try { await sql`ALTER TABLE videos ADD COLUMN IF NOT EXISTS context TEXT` } catch(e) {}
+    try { await sql`ALTER TABLE videos ADD COLUMN IF NOT EXISTS software VARCHAR(255)` } catch(e) {}
+    try { await sql`ALTER TABLE videos ADD COLUMN IF NOT EXISTS delay VARCHAR(100)` } catch(e) {}
+
     // 4. Créer les index
     try { await sql`CREATE INDEX IF NOT EXISTS idx_videos_type ON videos(type)` } catch(e) {}
     try { await sql`CREATE INDEX IF NOT EXISTS idx_videos_position ON videos(type, position)` } catch(e) {}

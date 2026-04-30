@@ -568,6 +568,42 @@ function AdminPage({ onBack }) {
               />
             </div>
             <div className="form-group">
+              <label>Client</label>
+              <input
+                type="text"
+                value={editingVideo.client || ''}
+                onChange={(e) => setEditingVideo({...editingVideo, client: e.target.value})}
+                placeholder="Nom du client"
+              />
+            </div>
+            <div className="form-group">
+              <label>Contexte</label>
+              <input
+                type="text"
+                value={editingVideo.context || ''}
+                onChange={(e) => setEditingVideo({...editingVideo, context: e.target.value})}
+                placeholder="Ex: Clip musical, Publicité..."
+              />
+            </div>
+            <div className="form-group">
+              <label>Logiciels</label>
+              <input
+                type="text"
+                value={editingVideo.software || ''}
+                onChange={(e) => setEditingVideo({...editingVideo, software: e.target.value})}
+                placeholder="Ex: Premiere Pro, After Effects..."
+              />
+            </div>
+            <div className="form-group">
+              <label>Délai</label>
+              <input
+                type="text"
+                value={editingVideo.delay || ''}
+                onChange={(e) => setEditingVideo({...editingVideo, delay: e.target.value})}
+                placeholder="Ex: 3 jours, 1 semaine..."
+              />
+            </div>
+            <div className="form-group">
               <label>Thumbnail</label>
               <DropZone
                 label="Glisser une image ici"

@@ -92,19 +92,40 @@ function MontagePage() {
     <>
       <h1 className="main-title">Mes Créations</h1>
       <div className={`montage-layout ${activeFilter === 'courts' ? 'mode-courts' : ''}`}>
-        <div className="montage-categories">
-          <button
-            className={`montage-cat ${activeFilter === 'longs' ? 'active' : ''}`}
-            onClick={() => handleFilterChange('longs')}
-          >
-            Formats Longs <span>({videosCount.longs})</span>
-          </button>
-          <button
-            className={`montage-cat ${activeFilter === 'courts' ? 'active' : ''}`}
-            onClick={() => handleFilterChange('courts')}
-          >
-            Formats Courts <span>({videosCount.courts})</span>
-          </button>
+        <div className="montage-sidebar">
+          <div className="montage-categories">
+            <button
+              className={`montage-cat ${activeFilter === 'longs' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('longs')}
+            >
+              Formats Longs <span>({videosCount.longs})</span>
+            </button>
+            <button
+              className={`montage-cat ${activeFilter === 'courts' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('courts')}
+            >
+              Formats Courts <span>({videosCount.courts})</span>
+            </button>
+          </div>
+
+          <div className="montage-description">
+            <div className="desc-item">
+              <span className="desc-label">Client</span>
+              <span className="desc-value">{currentVideo?.client || '—'}</span>
+            </div>
+            <div className="desc-item">
+              <span className="desc-label">Contexte</span>
+              <span className="desc-value">{currentVideo?.context || '—'}</span>
+            </div>
+            <div className="desc-item">
+              <span className="desc-label">Logiciels</span>
+              <span className="desc-value">{currentVideo?.software || '—'}</span>
+            </div>
+            <div className="desc-item">
+              <span className="desc-label">Délai</span>
+              <span className="desc-value">{currentVideo?.delay || '—'}</span>
+            </div>
+          </div>
         </div>
 
         <div className="montage-main" onClick={handleMainClick}>

@@ -32,7 +32,11 @@ export default async function handler(req, res) {
           id: video.id,
           title: video.title,
           url: video.url || null,
-          thumbnail: video.thumbnail_url || null
+          thumbnail: video.thumbnail_url || null,
+          client: video.client || null,
+          context: video.context || null,
+          software: video.software || null,
+          delay: video.delay || null
         })
       })
 
@@ -58,11 +62,15 @@ export default async function handler(req, res) {
       const position = index + 1 // index 0-based, position 1-based
 
       await sql`
-        UPDATE videos 
-        SET 
+        UPDATE videos
+        SET
           title = ${data.title || null},
           url = ${data.url || null},
           thumbnail_url = ${data.thumbnail || null},
+          client = ${data.client || null},
+          context = ${data.context || null},
+          software = ${data.software || null},
+          delay = ${data.delay || null},
           updated_at = CURRENT_TIMESTAMP
         WHERE type = ${type} AND position = ${position}
       `
