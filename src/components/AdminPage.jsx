@@ -195,45 +195,56 @@ function AdminPage({ onBack }) {
           <div className="admin-section">
             <h2>Gérer les vidéos</h2>
             
-            <div className="admin-item" style={{ marginBottom: '30px', padding: '20px' }}>
-              <div>
-                <h3>Nombre de vidéos Formats Longs</h3>
-                <p style={{ fontSize: '12px', color: '#888', marginTop: '5px' }}>
-                  Actuellement: {videosCount.longs} vidéos (2 lignes x 3 colonnes)
-                </p>
+            <div style={{ display: 'flex', gap: '15px', marginBottom: '30px', flexWrap: 'wrap' }}>
+              <div className="admin-item" style={{ flex: 1, minWidth: '250px', padding: '20px' }}>
+                <div>
+                  <h3>Formats Longs</h3>
+                  <p style={{ fontSize: '12px', color: '#888', marginTop: '5px' }}>
+                    Actuellement: {videosCount.longs} vidéos
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                  <input
+                    type="number"
+                    min="1"
+                    max="20"
+                    value={videosCount.longs}
+                    onChange={(e) => updateVideosCount('longs', parseInt(e.target.value) || 1)}
+                    style={{
+                      width: '80px',
+                      padding: '8px',
+                      background: '#1a1a1a',
+                      border: '1px solid #1a1a1a',
+                      color: '#fff',
+                      fontSize: '14px'
+                    }}
+                  />
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                <input
-                  type="number"
-                  min="1"
-                  max="20"
-                  value={videosCount.longs}
-                  onChange={(e) => updateVideosCount('longs', parseInt(e.target.value) || 1)}
-                  style={{
-                    width: '80px',
-                    padding: '8px',
-                    background: '#1a1a1a',
-                    border: '1px solid #1a1a1a',
-                    color: '#fff',
-                    fontSize: '14px'
-                  }}
-                />
-                <button 
-                  onClick={async () => {
-                    setSaving(true)
-                    const result = await updateVideosCount('longs', videosCount.longs)
-                    if (result?.success) {
-                      setSaveMessage({ type: 'success', text: 'Nombre de vidéos mis à jour!' })
-                      setTimeout(() => setSaveMessage(null), 2000)
-                    } else {
-                      setSaveMessage({ type: 'error', text: result?.error || 'Erreur lors de la mise à jour' })
-                    }
-                    setSaving(false)
-                  }}
-                  disabled={saving}
-                >
-                  {saving ? 'Enregistrement...' : 'Appliquer'}
-                </button>
+              <div className="admin-item" style={{ flex: 1, minWidth: '250px', padding: '20px' }}>
+                <div>
+                  <h3>Formats Courts</h3>
+                  <p style={{ fontSize: '12px', color: '#888', marginTop: '5px' }}>
+                    Actuellement: {videosCount.courts} vidéos
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                  <input
+                    type="number"
+                    min="1"
+                    max="20"
+                    value={videosCount.courts}
+                    onChange={(e) => updateVideosCount('courts', parseInt(e.target.value) || 1)}
+                    style={{
+                      width: '80px',
+                      padding: '8px',
+                      background: '#1a1a1a',
+                      border: '1px solid #1a1a1a',
+                      color: '#fff',
+                      fontSize: '14px'
+                    }}
+                  />
+                </div>
               </div>
             </div>
 
